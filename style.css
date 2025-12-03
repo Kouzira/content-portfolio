@@ -1,0 +1,140 @@
+:root {
+    --bg: #fafafa;           
+    --sidebar-bg: #ffffff;   
+    --text-primary: #171717; 
+    --text-secondary: #525252;
+    --accent: #2563eb;       
+    --fb-color: #1877F2;    /* Màu xanh Facebook */
+    --border: #e5e5e5;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    line-height: 1.5;
+}
+
+/* LAYOUT 2 CỘT */
+.layout-wrapper {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background: #fff;
+    box-shadow: 0 0 50px rgba(0,0,0,0.03);
+}
+
+/* --- SIDEBAR (TRÁI) --- */
+.sidebar {
+    background: var(--sidebar-bg);
+    padding: 50px 30px;
+    border-right: 1px solid var(--border);
+    height: 100vh;
+    position: sticky; top: 0;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 35px;
+}
+
+.profile-header .name { font-size: 1.8rem; font-weight: 700; line-height: 1.1; margin-bottom: 8px; letter-spacing: -0.5px; }
+.profile-header .role { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-transform: uppercase; margin-bottom: 15px; }
+.profile-header .intro { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+
+.info-group h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: #a3a3a3; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
+
+.link { display: block; color: var(--text-secondary); text-decoration: none; margin-bottom: 8px; font-size: 0.9rem; transition: 0.2s; }
+.link:hover { color: var(--accent); }
+
+.timeline-item { margin-bottom: 15px; }
+.timeline-item .time { display: block; font-size: 0.75rem; color: #a3a3a3; margin-bottom: 2px; }
+.timeline-item strong { display: block; font-size: 0.9rem; }
+.timeline-item .place { display: block; font-size: 0.85rem; color: var(--text-secondary); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tags span { background: #f3f4f6; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; color: var(--text-secondary); }
+
+/* --- GALLERY (PHẢI) --- */
+.gallery {
+    padding: 50px;
+    background: #fafafa;
+}
+
+.gallery-header { margin-bottom: 40px; }
+.gallery-header h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: 5px; }
+.gallery-header p { color: var(--text-secondary); font-size: 1rem; }
+
+/* GRID */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex; flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+    border-color: #d4d4d4;
+}
+
+.thumbnail {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background: #000;
+}
+.thumbnail img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; opacity: 0.95; }
+.project-card:hover .thumbnail img { transform: scale(1.05); opacity: 0.8; }
+
+/* Nút Play Chung */
+.play-btn {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 50px; height: 50px; background: rgba(255,255,255,0.9);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    color: #000; font-size: 1.2rem; opacity: 0; transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.project-card:hover .play-btn { opacity: 1; }
+.play-btn:hover { background: var(--accent); color: #fff; transform: translate(-50%, -50%) scale(1.1); }
+
+/* Nút Play Facebook riêng */
+.play-btn.fb-btn:hover { background: var(--fb-color); color: #fff; }
+
+.content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+
+/* Meta tags */
+.meta { font-size: 0.75rem; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px; letter-spacing: 0.5px; }
+.meta.fb-meta { color: var(--fb-color); }
+
+.project-card h3 { font-size: 1.2rem; margin-bottom: 10px; font-weight: 700; line-height: 1.4; color: var(--text-primary); }
+.desc { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 20px; flex-grow: 1; }
+
+.view-link {
+    text-decoration: none; color: var(--text-primary); font-weight: 600; font-size: 0.9rem;
+    display: inline-block; padding-bottom: 2px; border-bottom: 2px solid transparent; transition: 0.2s;
+    width: fit-content;
+}
+.view-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.view-link.fb-link:hover { color: var(--fb-color); border-bottom-color: var(--fb-color); }
+
+.footer { margin-top: 50px; border-top: 1px solid var(--border); padding-top: 20px; color: #a3a3a3; font-size: 0.85rem; text-align: center; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .layout-wrapper { grid-template-columns: 1fr; }
+    .sidebar { height: auto; position: static; border-right: none; border-bottom: 1px solid var(--border); }
+    .gallery { padding: 30px 20px; }
+    .project-grid { grid-template-columns: 1fr; }
+}
